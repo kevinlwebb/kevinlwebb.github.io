@@ -2,539 +2,398 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Webb</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
-
-  <!-- Favicons -->
-  <link href="img/web.png" rel="icon">
-  <link href="img/web.png" rel="apple-touch-icon">
-
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>webbspace | Kevin Webb</title>
+  <meta name="description" content="Kevin Webb's retro MySpace & classic Facebook inspired link hub — Peaches Abroad travel blog, Webb Ventures videos, GitHub, and WebbSpaceIM chat.">
+  <meta property="og:title" content="webbspace | Kevin Webb">
+  <meta property="og:description" content="Travel blog with my wife, soccer & travel videos, code, and interactive WebbSpaceIM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kevinlwebb.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
-<body id="page-top">
-
-  <!--/ Nav Star /-->
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <!--
-      <a class="navbar-brand js-scroll" href="#page-top">Resume</a>
-      -->
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll active" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#work">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#blog">Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#contact">Contact</a>
-          </li>
-        </ul>
+<body>
+  <!-- Classic Blue Top Bar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand-logo">webbspace</a>
+      </div>
+      <div class="nav-right">
+        <form class="nav-search" role="search" onsubmit="return false;">
+          <input type="search" id="wallSearch" placeholder="Search..." aria-label="Search Kevin's links">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
       </div>
     </div>
-  </nav>
-  <!--/ Nav End /-->
+  </header>
 
-  <!--/ Intro Skew Star /-->
-  <div id="home" class="intro route bg-image" style="background-image: url(img/intro-bg.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <!--<p class="display-6 color-d">Hello, world!</p>-->
-          <h1 class="intro-title mb-4">I am Kevin Webb</h1>
-          <p class="intro-subtitle"><span class="text-slider-items">IoT Enthusiast,Data Scientist,Photographer,Software Engineer</span><strong class="text-slider"></strong></p>
-          <!-- <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More</a></p> -->
+  <!-- Clean 2-Column Classic Profile Layout -->
+  <div class="page-wrapper" id="top">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="col-left">
+      <!-- Profile Photo -->
+      <div class="profile-photo-box">
+        <img
+          src="https://avatars.githubusercontent.com/u/29305664?v=4"
+          alt="Kevin Webb"
+          class="profile-photo"
+          width="196"
+          height="196"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="profile-photo-fallback" aria-hidden="true">KW</div>
+        <div class="online-status">
+          <span class="online-icon" aria-hidden="true">●</span>
+          <span>Online Now!</span>
         </div>
       </div>
-    </div>
+
+      <!-- Classic Facebook Action Links -->
+      <ul class="action-list">
+        <li>
+          <button type="button" class="action-link-btn" id="btnSendMsg">Send Kevin a Message</button>
+        </li>
+        <li>
+          <button type="button" class="action-link-btn" id="btnPoke">
+            Poke Kevin <span class="poke-count" id="pokeCount"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="action-link-btn" id="btnAddFriend">
+            <span id="friendLabel">Add as Friend</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Compact MySpace Info Box -->
+      <section class="retro-box myspace-box">
+        <div class="retro-box-header blue-header">Kevin's Info</div>
+        <div class="info-table">
+          <div class="info-row">
+            <span class="info-label">Mood:</span> ✈️ wandering
+          </div>
+          <div class="info-row">
+            <span class="info-label">Into:</span> Travel, soccer, code
+          </div>
+          <div class="info-row" id="sidebarGhStat">
+            <span class="info-label">GitHub:</span> <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer">@kevinlwebb</a>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Last Login:</span> <span id="lastLoginDate">Today</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Retro Profile Song -->
+      <section class="retro-box">
+        <div class="music-inner">
+          <button type="button" class="music-play-btn" id="musicToggle" aria-label="Play retro profile song">▶</button>
+          <div class="music-meta">
+            <div class="music-title">♫ Profile Song</div>
+            <div class="music-sub" id="musicStatus">2006 Lo-Fi</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="col-center">
+      <!-- Poke / Friend Alert -->
+      <div class="retro-alert" id="retroAlert" hidden></div>
+
+      <!-- Name + Short Status -->
+      <div class="profile-header">
+        <h1 class="profile-name">
+          Kevin Webb
+          <span class="status-update">is traveling, filming soccer, or coding.</span>
+        </h1>
+      </div>
+
+      <!-- Iconic MySpace Network Box -->
+      <div class="extended-network-banner">
+        Kevin is in your extended network
+      </div>
+
+      <!-- Profile Tabs -->
+      <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="wall">Wall</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="links">Top 7</button>
+      </div>
+
+      <!-- TAB 1: WALL -->
+      <section class="tab-panel is-active" id="tab-wall" role="tabpanel">
+        <!-- Minimal Classic Wall Composer -->
+        <form class="wall-composer" id="wallForm">
+          <textarea id="wallInput" rows="1" placeholder="Write something on Kevin's wall..." aria-label="Write on Kevin's wall"></textarea>
+          <button type="submit" class="fb-btn">Post</button>
+        </form>
+
+        <!-- Compact Filter Strip -->
+        <div class="wall-filter-strip">
+          <button type="button" class="wf-pill is-active" data-wall-filter="all">All</button>
+          <button type="button" class="wf-pill" data-wall-filter="travel">Travel</button>
+          <button type="button" class="wf-pill" data-wall-filter="video">Videos</button>
+          <button type="button" class="wf-pill" data-wall-filter="code">Code &amp; Work</button>
+        </div>
+
+        <!-- Guest Wall Posts -->
+        <div id="userWallPosts"></div>
+
+        <!-- Clean, Punchy Link Feed -->
+        <div class="wall-feed" id="wallFeed">
+
+          <!-- 1. Peaches Abroad (Medium) -->
+          <article class="wall-post" data-cat="travel" data-search="peaches abroad travel blog wife medium">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> &amp; his wife write at <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer">Peaches Abroad</a>
+              </div>
+              <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="link-attachment attach-peaches">
+                <div class="attach-icon">🍑</div>
+                <div class="attach-info">
+                  <div class="attach-title">Peaches Abroad — Travel Blog</div>
+                  <div class="attach-desc">medium.com/@peachesabroad · Stories &amp; itineraries</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="peaches">Like</button>
+                <span class="like-tally" data-tally-for="peaches"></span> ·
+                <button type="button" class="comment-toggle" data-im-prompt="Tell me about Peaches Abroad!">Message</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Webb Ventures YouTube -->
+          <article class="wall-post" data-cat="travel video" data-search="youtube webb ventures personal travel soccer vlogs">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> posts travel &amp; soccer videos on <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+              <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer" class="link-attachment attach-yt">
+                <div class="attach-icon">▶</div>
+                <div class="attach-info">
+                  <div class="attach-title">Webb Ventures</div>
+                  <div class="attach-desc">youtube.com/@thewebbventures · Travel &amp; soccer</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="yt-personal">Like</button>
+                <span class="like-tally" data-tally-for="yt-personal"></span> ·
+                <button type="button" class="comment-toggle" data-im-prompt="What soccer and travel videos do you make?">Message</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. TikTok -->
+          <article class="wall-post" data-cat="travel video" data-search="tiktok webbventures travel soccer clips">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> shares short clips on <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer">TikTok</a>
+              </div>
+              <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer" class="link-attachment attach-tt">
+                <div class="attach-icon">🎵</div>
+                <div class="attach-info">
+                  <div class="attach-title">@webbventures</div>
+                  <div class="attach-desc">tiktok.com/@webbventures · Travel &amp; soccer clips</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="tiktok">Like</button>
+                <span class="like-tally" data-tally-for="tiktok"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Instagram -->
+          <article class="wall-post" data-cat="travel video" data-search="instagram webbventures photos travel soccer">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> posts photos on <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+              <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer" class="link-attachment attach-ig">
+                <div class="attach-icon">📸</div>
+                <div class="attach-info">
+                  <div class="attach-title">@webbventures</div>
+                  <div class="attach-desc">instagram.com/webbventures · Trips &amp; stadiums</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="instagram">Like</button>
+                <span class="like-tally" data-tally-for="instagram"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. GitHub -->
+          <article class="wall-post" data-cat="code" data-search="github code repos python kevinlwebb">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> builds things on <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+              <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer" class="link-attachment attach-gh">
+                <div class="attach-icon">🐙</div>
+                <div class="attach-info">
+                  <div class="attach-title">@kevinlwebb <span class="gh-pill" id="wallGhPill">Code</span></div>
+                  <div class="attach-desc">github.com/kevinlwebb · Repos &amp; experiments</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="github">Like</button>
+                <span class="like-tally" data-tally-for="github"></span> ·
+                <button type="button" class="comment-toggle" data-im-prompt="Show me your GitHub projects!">Message</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Project Demos YouTube -->
+          <article class="wall-post" data-cat="code video" data-search="youtube project videos school github demos kevinwebb5418">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> showcases project demos on <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+              <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer" class="link-attachment attach-proj">
+                <div class="attach-icon">🛠️</div>
+                <div class="attach-info">
+                  <div class="attach-title">School &amp; GitHub Demos</div>
+                  <div class="attach-desc">youtube.com/@kevinwebb5418 · Build showcase</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="yt-projects">Like</button>
+                <span class="like-tally" data-tally-for="yt-projects"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. LinkedIn -->
+          <article class="wall-post" data-cat="code" data-search="linkedin work career kevinlwebb03">
+            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
+            <div class="post-body">
+              <div class="post-headline">
+                <strong>Kevin Webb</strong> is on <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+              <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer" class="link-attachment attach-li">
+                <div class="attach-icon">in</div>
+                <div class="attach-info">
+                  <div class="attach-title">Kevin Webb</div>
+                  <div class="attach-desc">linkedin.com/in/kevinlwebb03 · Work &amp; connect</div>
+                </div>
+              </a>
+              <div class="post-meta">
+                <button type="button" class="like-btn" data-post-id="linkedin">Like</button>
+                <span class="like-tally" data-tally-for="linkedin"></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: MYSPACE "TOP 7" GRID -->
+      <section class="tab-panel" id="tab-links" role="tabpanel" hidden>
+        <div class="blurb-box">
+          <div class="blurb-header">Kevin's Top 7</div>
+          <div class="top-friends-grid">
+            <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-peach">🍑</div>
+              <div class="friend-name">Peaches Abroad</div>
+              <div class="friend-role">Travel Blog</div>
+            </a>
+            <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-yt">▶</div>
+              <div class="friend-name">Webb Ventures</div>
+              <div class="friend-role">Travel &amp; Soccer YT</div>
+            </a>
+            <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-tt">🎵</div>
+              <div class="friend-name">@webbventures</div>
+              <div class="friend-role">TikTok</div>
+            </a>
+            <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-ig">📸</div>
+              <div class="friend-name">@webbventures</div>
+              <div class="friend-role">Instagram</div>
+            </a>
+            <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-gh">🐙</div>
+              <div class="friend-name">@kevinlwebb</div>
+              <div class="friend-role">GitHub</div>
+            </a>
+            <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-proj">🛠️</div>
+              <div class="friend-name">Project Videos</div>
+              <div class="friend-role">School &amp; GitHub YT</div>
+            </a>
+            <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer" class="friend-tile">
+              <div class="friend-avatar tile-li">in</div>
+              <div class="friend-name">LinkedIn</div>
+              <div class="friend-role">Work</div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  <!--/ Intro Skew End /-->
 
-  <section id="about" class="about-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="box-shadow-full">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-sm-6 col-md-5">
-                    <div class="about-img">
-                      <img src="img/testimonial-2.jpg" class="img-fluid rounded b-shadow-a" alt="">
-                    </div>
-                  </div>
-                  <div class="col-sm-6 col-md-7">
-                    <div class="about-info">
-                      <p><span class="title-s">Name: </span> <span>Kevin Webb</span></p>
-                      <p><span class="title-s">Title: </span> <span>Software Engineer</span></p>
-                      <p><span class="title-s">Company: </span> <span>AT&T</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="skill-mf">
-                  <p class="title-s">Skills</p>
-                  <span>Python</span> <span class="pull-right">85%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>C++</span> <span class="pull-right">70%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>Cloud Services (AWS, Azure, GCP)</span> <span class="pull-right">65%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                  <span>HTML / CSS / JavaScript</span> <span class="pull-right">50%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="about-me pt-4 pt-md-0">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      About me
-                    </h5>
-                  </div>
-                  <p class="lead">
-                    I am a software engineer with expertise in embedded systems / IoT, machine learning, data analysis, and cloud. With my experience in both software and hardware, I plan to have an impact (whether it be programming, designing, or evaluating) on world changing products and solutions. 
-                  </p>
-                  <p class="lead">
-                    
-                  </p>
-                  <p class="lead">
-                    
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- FLOATING WEBBSPACEIM PRIVATE MESSAGE BOT -->
+  <section class="im-window" id="imWindow" aria-label="WebbSpaceIM Private Message Chat">
+    <div class="im-titlebar" id="imDragHandle">
+      <div class="im-title-left">
+        <span aria-hidden="true">💬</span>
+        <span>kevin - WebbSpaceIM</span>
       </div>
-    </div>
-  </section>
-
-
-
-  <!--/ Section Portfolio Star /-->
-  <section id="work" class="portfolio-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Projects
-            </h3>
-            <p class="subtitle-a">
-              Work and Non-work related software projects.
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/work-1.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/work-1.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-12">
-                    <h2 class="w-title">Narrowband IoT Kit</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">IoT</span> / <span class="w-date">18 Sep. 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <a href="https://youtu.be/MC9VRoRNm_o" target="_blank"><span class="ion-social-youtube"></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/capstone1.jpg" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/capstone1.jpg" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-12">
-                    <h2 class="w-title">MAURICE</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">IoT</span> / <span class="w-date">3 May 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="w-like">
-                      <a href="http://ece4012y2018.ece.gatech.edu/spring/sd18sS4/" target="_blank"><span class="ion-ios-browsers"></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/none.png" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/none.png" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">More To Come</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">...</span> / <span class="w-date">18 Sep. 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/none.png" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/none.png" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">More To Come</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">...</span> / <span class="w-date">18 Sep. 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/none.png" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/none.png" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">More To Come</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">...</span> / <span class="w-date">18 Sep. 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="img/none.png" data-lightbox="gallery-mf">
-              <div class="work-img">
-                <img src="img/none.png" alt="" class="img-fluid">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">More To Come</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">...</span> / <span class="w-date">18 Sep. 2018</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                    <div class="w-like">
-                      <span class="ion-ios-plus-outline"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-  <!--/ Section Portfolio End /-->
-
-
-
-  <!--/ Section Blog Star /-->
-  <section id="blog" class="blog-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Blog
-            </h3>
-            <p class="subtitle-a">
-              General tales of random experiences.
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <!--<a href="blog-single.html"><img src="img/post-1.jpg" alt="" class="img-fluid"></a>-->
-              <a href="https://www.linkedin.com/pulse/egc-conference-2019-kevin-webb/" target="_blank"><img src="img/egc.jpeg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Conference</h6>
-                </div>
-              </div>
-              <!--<h3 class="card-title"><a href="blog-single.html">More To Come</a></h3>-->
-              <h3 class="card-title"><a href="https://www.linkedin.com/pulse/egc-conference-2019-kevin-webb/" target="_blank">AT&T EGC 2019</a></h3>
-              <p class="card-description">
-                <a href="https://www.linkedin.com/pulse/egc-conference-2019-kevin-webb/" target="_blank">AT&T Employee Group Conference, an annual event where employees listened to and engaged with company and community leaders on the topics of Diversity and Inclusion.</a>
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Kevin Webb</span>
-                </a>
-              </div>
-              
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <!--<a href="blog-single.html"><img src="img/post-3.jpg" alt="" class="img-fluid"></a>-->
-              <a href="" target="_blank"><img src="img/post-3.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Code</h6>
-                </div>
-              </div>
-              <!--<h3 class="card-title"><a href="blog-single.html">More To Come</a></h3>-->
-              <h3 class="card-title"><a href="">More To Come</a></h3>
-              <p class="card-description">
-                ...
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Kevin Webb</span>
-                </a>
-              </div>
-              
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <!--<a href="blog-single.html"><img src="img/post-2.jpg" alt="" class="img-fluid"></a>-->
-              <a href=""><img src="img/post-2.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Music</h6>
-                </div>
-              </div>
-              <!--<h3 class="card-title"><a href="blog-single.html">More To Come</a></h3>-->
-              <h3 class="card-title"><a href="">More To Come</a></h3>
-              <p class="card-description">
-                ...
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Kevin Webb</span>
-                </a>
-              </div>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--/ Section Blog End /-->
-
-  <!--/ Section Contact-Footer Star /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="contact-mf">
-            <div id="contact" class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Send Message
-                    </h5>
-                  </div>
-                  <div>
-                      <form action="" method="post" role="form" class="contactForm">
-                      <div id="sendmessage">Your message has been sent. Thank you!</div>
-                      <div id="errormessage"></div>
-                      <div class="row">
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" data-rule="email" data-msg="Please enter a valid email" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                            <div class="form-group">
-                              <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject" />
-                              <div class="validation"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <textarea class="form-control" name="message" rows="5" data-rule="required" data-msg="Please write something for us" placeholder="Message"></textarea>
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12">
-                          <button type="submit" class="button button-a button-big button-rouded">Send Message</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-box-2 pt-4 pt-md-0">
-                    <h5 class="title-left">
-                      Get in Touch
-                    </h5>
-                  </div>
-                  <div class="more-info">
-                    <p class="lead">
-
-                    </p>
-                    <ul class="list-ico">
-                      <li><span class="ion-ios-location"></span> Dallas, Texas</li>
-                      <li><span class="ion-email"></span> <a href="mailto:kevinlwebb03@gmail.com">kevinlwebb03@gmail.com</a></li>
-                    </ul>
-                  </div>
-                  <div class="socials">
-                    <ul>
-                      <li><a href="https://github.com/kevinlwebb" target="_blank"><span class="ico-circle"><i class="ion-social-github"></i></span></a></li>
-                      <li><a href="https://www.instagram.com/allamericanfez/" target="_blank"><span class="ico-circle"><i class="ion-social-instagram"></i></span></a></li>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-twitter"></i></span></a></li>
-                      <li><a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank"><span class="ico-circle"><i class="ion-social-linkedin"></i></span></a></li>
-                      <li><a href=""><span class="ico-circle"><i class="ion-social-youtube"></i></span></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="im-window-controls">
+        <button type="button" class="im-ctrl-btn" id="imMinimizeBtn" aria-label="Minimize chat" title="Minimize">_</button>
+        <button type="button" class="im-ctrl-btn" id="imCloseBtn" aria-label="Close chat" title="Close">✕</button>
       </div>
     </div>
 
-    
+    <div class="im-peer-bar">
+      <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="Kevin" class="im-peer-avatar">
+      <div class="im-peer-info">
+        <div class="im-peer-name"><span class="im-green-dot">●</span> kevin</div>
+        <div class="im-peer-sub">Online · Ask me anything</div>
+      </div>
+      <button type="button" class="im-clear-btn" id="imClearBtn" title="Reset chat">Reset</button>
+    </div>
+
+    <div class="im-log" id="imLog" aria-live="polite"></div>
+    <div class="im-typing" id="imTyping" hidden>kevin is typing...</div>
+
+    <div class="im-quick-prompts" aria-label="Quick messages">
+      <button type="button" class="im-chip" data-im-send="Tell me about your travel blog!">✈️ Blog</button>
+      <button type="button" class="im-chip" data-im-send="Show me your soccer & travel videos">⚽ Videos</button>
+      <button type="button" class="im-chip" data-im-send="Show me your GitHub projects">💻 Code</button>
+      <button type="button" class="im-chip" data-im-send="woo!">woo!</button>
+    </div>
+
+    <form class="im-composer" id="imForm">
+      <textarea id="imInput" rows="2" placeholder="Message kevin..." aria-label="Type a private message to Kevin"></textarea>
+      <div class="im-send-row">
+        <div class="im-mini-emojis">
+          <button type="button" class="im-emoji-btn" data-insert-emoji="😊" title="Smiley">😊</button>
+          <button type="button" class="im-emoji-btn" data-insert-emoji="✈️" title="Travel">✈️</button>
+          <button type="button" class="im-emoji-btn" data-insert-emoji="⚽" title="Soccer">⚽</button>
+        </div>
+        <button type="submit" class="im-send-btn">SEND</button>
+      </div>
+    </form>
   </section>
-  <!--/ Section Contact-footer End /-->
 
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
+  <!-- Minimized Bottom-Right IM Dock Tab -->
+  <button type="button" class="im-dock-tab" id="imDockTab" hidden>
+    <span class="im-green-dot">●</span>
+    <strong>WebbSpaceIM</strong> — kevin
+  </button>
 
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/popper/popper.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <script src="lib/counterup/jquery.waypoints.min.js"></script>
-  <script src="lib/counterup/jquery.counterup.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="lib/lightbox/js/lightbox.min.js"></script>
-  <script src="lib/typed/typed.min.js"></script>
-  <!-- Contact Form JavaScript File -->
-  <script src="contactform/contactform.js"></script>
-
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
-
+  <script src="app.js"></script>
 </body>
 </html>
