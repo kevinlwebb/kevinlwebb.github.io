@@ -98,6 +98,14 @@ window.SITE_CONFIG = {
       accent: "#0d9488",
     },
     {
+      name: "Fixtura",
+      desc: "Ad-free daily global soccer fixture calendar with local kickoff times and TV channels.",
+      url: "https://kevinlwebb.github.io/fixtura/",
+      repo: "https://github.com/kevinlwebb/fixtura",
+      tag: "Soccer · Live",
+      accent: "#0d6e4f",
+    },
+    {
       name: "DFW Environmental Dashboard",
       desc: "Live North Texas AQI & weather telemetry, interactive map, and 12-month forecast.",
       url: "https://kevinlwebb.github.io/Dallas-Environmental-Dashboard/",

@@ -21,6 +21,10 @@
       bg: "#0a2e36",
       svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="14" y="10" width="212" height="92" rx="6" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><line x1="120" y1="10" x2="120" y2="102" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="120" cy="56" r="20" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="168" cy="40" r="6" fill="#2dd4bf"/><circle cx="186" cy="58" r="9" fill="#2dd4bf" fill-opacity="0.45" stroke="#2dd4bf"/><circle cx="152" cy="68" r="5" fill="#fb923c"/><path d="M52 72 Q115 24 186 58" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 4"/></svg>',
     },
+    "Fixtura": {
+      bg: "#0b4635",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="26" y="14" width="188" height="84" rx="6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><line x1="26" y1="36" x2="214" y2="36" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><circle cx="48" cy="54" r="4" fill="#34d399"/><rect x="62" y="50" width="84" height="8" rx="3" fill="rgba(255,255,255,0.75)"/><rect x="164" y="50" width="32" height="8" rx="3" fill="#34d399"/><circle cx="48" cy="76" r="4" fill="#f87171"/><rect x="62" y="72" width="70" height="8" rx="3" fill="rgba(255,255,255,0.55)"/><rect x="164" y="72" width="32" height="8" rx="3" fill="#f87171"/></svg>',
+    },
     "DFW Environmental Dashboard": {
       bg: "#123b2a",
       svg: '<svg viewBox="0 0 240 112" fill="none"><circle cx="88" cy="56" r="38" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.2"/><circle cx="152" cy="52" r="28" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.2"/><circle cx="88" cy="56" r="5" fill="#34d399"/><circle cx="152" cy="52" r="5" fill="#fbbf24"/><circle cx="120" cy="74" r="4" fill="#ffffff"/><path d="M24 94 Q74 68 124 78 T216 44" stroke="rgba(255,255,255,0.65)" stroke-width="2"/></svg>',

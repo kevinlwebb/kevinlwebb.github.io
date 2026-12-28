@@ -13,6 +13,7 @@ Built with vanilla HTML, CSS, and JavaScript (no framework, build step, or datab
 ## Featured GitHub Pages
 
 - [SDFC Analytics](https://kevinlwebb.github.io/sdfc-analytics/) — San Diego FC matchday story, expected goals, travel & turf splits, and player value
+- [Fixtura](https://kevinlwebb.github.io/fixtura/) — Ad-free daily global soccer fixture calendar with local kickoff times and TV channels
 - [DFW Environmental Dashboard](https://kevinlwebb.github.io/Dallas-Environmental-Dashboard/) — Live North Texas AQI & weather telemetry, interactive map, and 12-month forecast
 - [Georgia School Analysis](https://kevinlwebb.github.io/School-Discrimination-Analysis/) — 2015–2021 CRDC civil-rights investigation, interactive map, and GLM/ML findings
 - [Tweet Aggression NLP](https://kevinlwebb.github.io/TwitterAggressionProject/) — Client-side tweet aggression classifier, leakage forensics, and 5-fold CV benchmark
