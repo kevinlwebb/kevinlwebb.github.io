@@ -129,14 +129,6 @@ window.SITE_CONFIG = {
       tag: "NLP · Demo",
       accent: "#e11d48",
     },
-    {
-      name: "Family Tree Demo",
-      desc: "Interactive Cytoscape.js lineage graph with search, PNG export & browser sandbox.",
-      url: "https://kevinlwebb.github.io/family-tree/",
-      repo: "https://github.com/kevinlwebb/family-tree",
-      tag: "Interactive",
-      accent: "#7c3aed",
-    },
   ],
 
   outsideWork: [
