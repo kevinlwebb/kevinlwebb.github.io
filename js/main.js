@@ -4,308 +4,262 @@
   const cfg = window.SITE_CONFIG;
   if (!cfg) return;
 
-  /* ========================================================================
-     1. Synthesized Mechanical Click (Web Audio API — zero audio files)
-     ======================================================================== */
-  let sfxEnabled = true;
-  let audioCtx = null;
+  // Consistent 1.75px-stroke SVG icons (zero emojis standing in for icons)
+  const ICONS = {
+    peach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4V8z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>',
+  };
 
-  function playClick(freq = 640, dur = 0.025) {
-    if (!sfxEnabled) return;
-    const Ctor = window.AudioContext || window.webkitAudioContext;
-    if (!Ctor) return;
-    try {
-      if (!audioCtx) audioCtx = new Ctor();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(160, now + dur);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur);
-    } catch (e) {}
-  }
+  // Authored bespoke SVG artwork for each hovered destination
+  const PREVIEWS = {
+    "SDFC Analytics": {
+      bg: "#0a2e36",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="14" y="10" width="212" height="92" rx="6" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><line x1="120" y1="10" x2="120" y2="102" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="120" cy="56" r="20" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="168" cy="40" r="6" fill="#2dd4bf"/><circle cx="186" cy="58" r="9" fill="#2dd4bf" fill-opacity="0.45" stroke="#2dd4bf"/><circle cx="152" cy="68" r="5" fill="#fb923c"/><path d="M52 72 Q115 24 186 58" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 4"/></svg>',
+    },
+    "Snapdragon Matchday": {
+      bg: "#0f2a5c",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><path d="M20 82 C70 82 88 30 144 30 L220 30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="76" r="6" fill="#ffffff"/><circle cx="120" cy="39" r="6" fill="#ffffff"/><circle cx="192" cy="30" r="9" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/><text x="160" y="64" fill="rgba(255,255,255,0.85)" font-family="Archivo,sans-serif" font-size="11" font-weight="600">Green Line → Stadium</text></svg>',
+    },
+    "DFW Environmental Dashboard": {
+      bg: "#123b2a",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><circle cx="88" cy="56" r="38" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.2"/><circle cx="152" cy="52" r="28" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.2"/><circle cx="88" cy="56" r="5" fill="#34d399"/><circle cx="152" cy="52" r="5" fill="#fbbf24"/><circle cx="120" cy="74" r="4" fill="#ffffff"/><path d="M24 94 Q74 68 124 78 T216 44" stroke="rgba(255,255,255,0.65)" stroke-width="2"/></svg>',
+    },
+    "Georgia School Analysis": {
+      bg: "#5c1b1b",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><line x1="28" y1="26" x2="212" y2="26" stroke="rgba(255,255,255,0.2)"/><line x1="28" y1="54" x2="188" y2="54" stroke="#fca5a5" stroke-width="3"/><circle cx="188" cy="54" r="7" fill="#ffffff"/><line x1="28" y1="80" x2="72" y2="80" stroke="rgba(255,255,255,0.55)" stroke-width="3"/><circle cx="72" cy="80" r="5" fill="rgba(255,255,255,0.85)"/></svg>',
+    },
+    "Tweet Aggression NLP": {
+      bg: "#262936",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="24" y="24" width="192" height="22" rx="5" fill="rgba(255,255,255,0.08)"/><rect x="34" y="31" width="56" height="8" rx="4" fill="#34d399"/><rect x="98" y="31" width="74" height="8" rx="4" fill="#fb7185"/><rect x="24" y="58" width="192" height="22" rx="5" fill="rgba(255,255,255,0.08)"/><rect x="34" y="65" width="110" height="8" rx="4" fill="#34d399"/></svg>',
+    },
+    "Peaches Abroad": {
+      bg: "#9a3412",
+      svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="36" y="16" width="168" height="80" rx="8" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M58 70 Q116 26 180 48" stroke="#fed7aa" stroke-width="2" stroke-dasharray="4 4"/><circle cx="58" cy="70" r="4.5" fill="#ffffff"/><circle cx="180" cy="48" r="5.5" fill="#fed7aa"/></svg>',
+    },
+  };
 
   /* ========================================================================
-     2. Live San Diego Clock & Cursor Telemetry
+     1. Live San Diego Time
      ======================================================================== */
   const clockEl = document.getElementById("sdClock");
   function updateClock() {
     if (!clockEl) return;
     try {
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat("en-US", {
+      clockEl.textContent = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Los_Angeles",
-        hour: "2-digit",
+        hour: "numeric",
         minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
         timeZoneName: "short",
-      }).format(now);
-      clockEl.textContent = parts;
+      }).format(new Date());
     } catch (e) {}
   }
   updateClock();
-  setInterval(updateClock, 1000);
-
-  const coordsEl = document.getElementById("cursorCoords");
-  let pointerEnergy = 0.25;
-  window.addEventListener("pointermove", (e) => {
-    if (coordsEl) {
-      const x = String(Math.round(e.clientX)).padStart(3, "0");
-      const y = String(Math.round(e.clientY)).padStart(3, "0");
-      coordsEl.textContent = `X:${x} Y:${y}`;
-    }
-    pointerEnergy = Math.min(1.0, pointerEnergy + 0.05);
-  });
+  setInterval(updateClock, 30000);
 
   /* ========================================================================
-     3. Live Oscilloscope / Signal Telemetry Canvas
+     2. Interactive Soccer Pitch Physics Canvas (Resting State of Stage)
      ======================================================================== */
-  const canvas = document.getElementById("signalCanvas");
-  const lcdEl = document.getElementById("lcdReadout");
-  let waveFreq = 0.032;
-  let wavePhase = 0;
-  let pingPulse = 0;
+  const canvas = document.getElementById("pitchCanvas");
+  const stage = document.getElementById("previewStage");
+  const stageVisual = document.getElementById("stageVisual");
+  const stageTitle = document.getElementById("stageTitle");
+  const stageSub = document.getElementById("stageSub");
 
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
-    const draw = () => {
+    const ball = { x: 190, y: 92, vx: 1.4, vy: 0.9, r: 9 };
+    const trail = [];
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function drawPitch() {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle schematic grid
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx <= w; gx += 32) {
+      // Subtle grass stripes
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.025)" : "transparent";
+        ctx.fillRect((w / 6) * i, 0, w / 6, h);
+      }
+
+      // Crisp pitch markings
+      ctx.strokeStyle = "rgba(255,255,255,0.2)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 16);
+      ctx.lineTo(w / 2, h - 16);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 34, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Update physics
+      if (!reducedMotion) {
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+        ball.vx *= 0.992;
+        ball.vy *= 0.992;
+
+        // Gentle drift so it never stops dead
+        if (Math.hypot(ball.vx, ball.vy) < 0.35) {
+          ball.vx += (Math.random() - 0.5) * 0.15;
+          ball.vy += (Math.random() - 0.5) * 0.15;
+        }
+
+        if (ball.x < 26 || ball.x > w - 26) {
+          ball.vx *= -0.88;
+          ball.x = Math.max(26, Math.min(w - 26, ball.x));
+        }
+        if (ball.y < 26 || ball.y > h - 26) {
+          ball.vy *= -0.88;
+          ball.y = Math.max(26, Math.min(h - 26, ball.y));
+        }
+
+        trail.push({ x: ball.x, y: ball.y });
+        if (trail.length > 18) trail.shift();
+      }
+
+      // Ball trail
+      for (let i = 0; i < trail.length; i++) {
+        const a = (i / trail.length) * 0.28;
+        ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
         ctx.beginPath();
-        ctx.moveTo(gx + 0.5, 0);
-        ctx.lineTo(gx + 0.5, h);
-        ctx.stroke();
+        ctx.arc(trail[i].x, trail[i].y, 3, 0, Math.PI * 2);
+        ctx.fill();
       }
+
+      // Ball
+      ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.moveTo(0, h / 2 + 0.5);
-      ctx.lineTo(w, h / 2 + 0.5);
-      ctx.stroke();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Primary telemetry waveform
-      const amp = 12 + pointerEnergy * 18 + pingPulse * 14;
-      ctx.strokeStyle = "#ff4d00";
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      for (let x = 0; x < w; x++) {
-        const env = Math.sin((x / w) * Math.PI);
-        const y =
-          h / 2 +
-          Math.sin(x * waveFreq + wavePhase) * amp * env +
-          Math.cos(x * waveFreq * 2.3 - wavePhase * 1.4) * (amp * 0.32) * env;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+      if (!reducedMotion) requestAnimationFrame(drawPitch);
+    }
+    drawPitch();
 
-      // Secondary harmonic trace
-      ctx.strokeStyle = "rgba(34, 197, 94, 0.45)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let x = 0; x < w; x++) {
-        const env = Math.sin((x / w) * Math.PI);
-        const y = h / 2 + Math.sin(x * (waveFreq * 0.7) - wavePhase * 0.8) * (amp * 0.55) * env;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      wavePhase += 0.045 + pointerEnergy * 0.04;
-      pointerEnergy = Math.max(0.22, pointerEnergy * 0.975);
-      pingPulse = Math.max(0, pingPulse * 0.92);
-      requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-
-    canvas.addEventListener("click", () => {
-      pingPulse = 1.0;
-      playClick(880, 0.04);
-      setLcd("PING // SIGNAL LOCKED — SAN DIEGO");
+    // Click anywhere on the pitch to kick the ball toward the click
+    stage.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      const dx = cx - ball.x;
+      const dy = cy - ball.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      ball.vx = (dx / dist) * 7.2;
+      ball.vy = (dy / dist) * 7.2;
     });
   }
 
-  function setLcd(text) {
-    if (lcdEl) lcdEl.textContent = text.toUpperCase();
+  function showPreview(title, sub, bg, svg) {
+    stage.classList.add("is-previewing");
+    stage.style.backgroundColor = bg || "#1e293b";
+    stageVisual.innerHTML = svg || "";
+    stageTitle.textContent = title;
+    stageSub.textContent = sub;
+  }
+
+  function resetPreview() {
+    stage.classList.remove("is-previewing");
+    stage.style.backgroundColor = "#0f3d2e";
+    stageVisual.innerHTML = "";
+    stageTitle.textContent = "San Diego";
+    stageSub.textContent = "Hover any link to preview, or click the field to kick";
   }
 
   /* ========================================================================
-     4. Populate Racks from config.js
+     3. Render Links from config.js
      ======================================================================== */
-  document.getElementById("profileName").textContent = cfg.profile.name.toUpperCase();
-  document.getElementById("profileBio").textContent = cfg.profile.bio;
-  document.getElementById("profileAvatar").src = cfg.profile.avatar;
-  document.getElementById("yearNow").textContent = String(new Date().getFullYear());
-
-  const pagesCount = document.getElementById("pagesCount");
-  if (pagesCount) {
-    pagesCount.textContent = String(cfg.githubPages.length).padStart(2, "0") + " LIVE";
-  }
-
-  const pagesMatrix = document.getElementById("pagesMatrix");
-  pagesMatrix.innerHTML = cfg.githubPages
+  const pagesList = document.getElementById("pagesList");
+  pagesList.innerHTML = cfg.githubPages
     .map(
-      (p, i) => `
-      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="rack-slot" style="--slot-color:${p.accent}" data-lcd="LAUNCH // ${p.name} (${p.tag})">
-        <div class="slot-top">
-          <span class="slot-name-wrap">
-            <span class="slot-led" aria-hidden="true"></span>
-            <span>${p.name}</span>
+      (p) => `
+      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="proj-row" data-preview-key="${p.name}" data-preview-sub="${p.desc}" data-preview-color="${p.accent}">
+        <div class="proj-main">
+          <span class="proj-title">
+            <span class="swatch-dot" style="--item-accent:${p.accent}" aria-hidden="true"></span>
+            ${p.name}
           </span>
-          <span class="slot-arrow" aria-hidden="true">0${i + 1} ↗</span>
+          <span class="proj-desc">${p.desc}</span>
         </div>
-        <p class="slot-desc">${p.desc}</p>
+        <span class="row-arrow" aria-hidden="true">→</span>
       </a>`
     )
     .join("");
 
-  const CODE_MAP = {
-    peaches: "BLG",
-    "youtube-personal": "YT1",
-    instagram: "IG",
-    tiktok: "TT",
-    github: "GH",
-    "youtube-demos": "YT2",
-    linkedin: "IN",
-  };
-
-  const socialMatrix = document.getElementById("socialMatrix");
-  socialMatrix.innerHTML = cfg.socialLinks
-    .map((item) => {
-      const group = item.category === "code" || item.category === "work" ? "code" : "media";
-      return `
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="link-key" data-group="${group}" data-lcd="${item.title} // ${item.subtitle}">
-        <div class="link-key-left">
-          <span class="link-code">${CODE_MAP[item.id] || "LNK"}</span>
+  const socialList = document.getElementById("socialList");
+  socialList.innerHTML = cfg.socialLinks
+    .map(
+      (s) => `
+      <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-row" data-preview-key="${s.title}" data-preview-sub="${s.subtitle}" data-preview-color="#1e293b">
+        <div class="social-left">
+          <span class="social-icon" aria-hidden="true">${ICONS[s.icon] || ""}</span>
           <div style="min-width:0">
-            <div class="link-title">${item.title}</div>
-            <div class="link-handle">${item.handle}</div>
+            <div class="social-name">${s.title}</div>
+            <div class="social-handle">${s.handle}</div>
           </div>
         </div>
-        <span class="slot-arrow" aria-hidden="true">↗</span>
-      </a>`;
-    })
+        <span class="row-arrow" aria-hidden="true">↗</span>
+      </a>`
+    )
     .join("");
 
-  // Hover feedback on LCD + subtle wave shift
-  document.querySelectorAll("[data-lcd]").forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      setLcd(el.getAttribute("data-lcd"));
-      waveFreq = 0.048;
-      pointerEnergy = Math.min(1, pointerEnergy + 0.35);
-    });
-    el.addEventListener("mouseleave", () => {
-      waveFreq = 0.032;
-    });
-    el.addEventListener("click", () => playClick(720, 0.025));
+  // Bind hover/focus previews
+  document.querySelectorAll("[data-preview-key]").forEach((el) => {
+    const key = el.getAttribute("data-preview-key");
+    const sub = el.getAttribute("data-preview-sub");
+    const fallbackBg = el.getAttribute("data-preview-color");
+    const art = PREVIEWS[key];
+
+    const activate = () => showPreview(key, sub, art ? art.bg : fallbackBg, art ? art.svg : "");
+    el.addEventListener("mouseenter", activate);
+    el.addEventListener("focus", activate);
+    el.addEventListener("mouseleave", resetPreview);
+    el.addEventListener("blur", resetPreview);
   });
 
   /* ========================================================================
-     5. Channel Filter Keys (ALL | PAGES | MEDIA | CODE)
+     4. Segmented Filter & Copy Link
      ======================================================================== */
-  const filterBtns = document.querySelectorAll("[data-filter]");
-  const rackPages = document.getElementById("rackPages");
-  const rackSocial = document.getElementById("rackSocial");
-  const socialLinksEls = document.querySelectorAll("#socialMatrix .link-key");
+  const secPages = document.getElementById("secPages");
+  const secSocial = document.getElementById("secSocial");
+  const segBtns = document.querySelectorAll(".seg-btn");
 
-  function applyFilter(mode) {
-    filterBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === mode));
-    rackPages.classList.toggle("is-dimmed", mode === "media" || mode === "code");
-    rackSocial.classList.toggle("is-dimmed", mode === "pages");
-
-    socialLinksEls.forEach((el) => {
-      const grp = el.dataset.group;
-      const muted = (mode === "media" && grp !== "media") || (mode === "code" && grp !== "code");
-      el.classList.toggle("is-muted", muted);
-    });
-
-    pingPulse = 0.8;
-    setLcd(`FILTER // CHANNEL: ${mode}`);
-  }
-
-  filterBtns.forEach((btn) => {
+  segBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      playClick(540, 0.022);
-      applyFilter(btn.dataset.filter);
+      const f = btn.dataset.filter;
+      segBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      secPages.classList.toggle("is-hidden", f === "social");
+      secSocial.classList.toggle("is-hidden", f === "pages");
     });
-  });
-
-  /* ========================================================================
-     6. Theme Finish Toggle (OBSIDIAN / SILVER) & SFX Toggle & Copy URL
-     ======================================================================== */
-  const rootEl = document.documentElement;
-  const themeBtn = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeLabel");
-
-  function setTheme(theme) {
-    rootEl.setAttribute("data-theme", theme);
-    themeLabel.textContent = theme === "dark" ? "SILVER" : "OBSIDIAN";
-    try { localStorage.setItem("kw01-theme", theme); } catch (e) {}
-  }
-
-  try {
-    const saved = localStorage.getItem("kw01-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
-  } catch (e) {}
-
-  themeBtn.addEventListener("click", () => {
-    playClick(460, 0.028);
-    const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    setTheme(next);
-    setLcd(`CHASSIS // ${next === "dark" ? "MATTE OBSIDIAN" : "WARM SILVER"}`);
-  });
-
-  const sfxBtn = document.getElementById("sfxToggle");
-  const sfxLed = document.getElementById("sfxLed");
-  sfxBtn.addEventListener("click", () => {
-    sfxEnabled = !sfxEnabled;
-    sfxBtn.setAttribute("aria-pressed", String(sfxEnabled));
-    sfxLed.classList.toggle("on", sfxEnabled);
-    if (sfxEnabled) playClick(780, 0.025);
-    setLcd(`AUDIO // SFX ${sfxEnabled ? "ENABLED" : "MUTED"}`);
   });
 
   const copyBtn = document.getElementById("copySiteBtn");
   copyBtn.addEventListener("click", () => {
-    playClick(820, 0.028);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText("https://kevinlwebb.github.io/").catch(() => {});
     }
-    copyBtn.textContent = "COPIED ✓";
-    setLcd("CLIPBOARD // HTTPS://KEVINLWEBB.GITHUB.IO/");
-    setTimeout(() => { copyBtn.textContent = "COPY HUB URL"; }, 1400);
+    copyBtn.textContent = "Copied";
+    setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1500);
   });
 
-  // Keyboard shortcuts
-  document.addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "1") { playClick(540); applyFilter("all"); }
-    if (e.key === "2") { playClick(540); applyFilter("pages"); }
-    if (e.key === "3") { playClick(540); applyFilter("media"); }
-    if (e.key === "4") { playClick(540); applyFilter("code"); }
-    if (e.key.toLowerCase() === "t") themeBtn.click();
-    if (e.key.toLowerCase() === "m") sfxBtn.click();
-  });
-
-  // Live GitHub public repo count
+  // Live GitHub repo count
   if (window.fetch && cfg.profile.githubUsername) {
     fetch(`https://api.github.com/users/${cfg.profile.githubUsername}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && typeof data.public_repos === "number") {
-          document.getElementById("ghRepoBadge").textContent = `${data.public_repos} PUBLIC REPOS`;
+          document.getElementById("ghRepoCount").textContent = `${data.public_repos} public repos`;
         }
       })
       .catch(() => {});
