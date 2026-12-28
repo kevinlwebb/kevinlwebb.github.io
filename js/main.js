@@ -169,7 +169,7 @@
     stage.classList.remove("is-previewing");
     stage.style.backgroundColor = "#0f3d2e";
     stageVisual.innerHTML = "";
-    stageTitle.textContent = "San Diego";
+    stageTitle.textContent = "";
     stageSub.textContent = "Hover any link to preview, or click the field to kick";
   }
 
@@ -182,10 +182,7 @@
       (p) => `
       <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="proj-row" data-preview-key="${p.name}" data-preview-sub="${p.desc}" data-preview-color="${p.accent}">
         <div class="proj-main">
-          <span class="proj-title">
-            <span class="swatch-dot" style="--item-accent:${p.accent}" aria-hidden="true"></span>
-            ${p.name}
-          </span>
+          <span class="proj-title">${p.name}</span>
           <span class="proj-desc">${p.desc}</span>
         </div>
         <span class="row-arrow" aria-hidden="true">→</span>
