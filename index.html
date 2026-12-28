@@ -1,156 +1,136 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-view="bento">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin Webb — Personal Hub</title>
-  <meta name="description" content="Kevin Webb's personal hub — live GitHub Pages apps, Peaches Abroad travel blog, Webb Ventures videos, GitHub, and LinkedIn.">
-  <meta property="og:title" content="Kevin Webb — Personal Hub">
-  <meta property="og:description" content="Live GitHub Pages projects, travel blog, soccer & travel videos, and links.">
+  <title>KW-01 // Kevin Webb</title>
+  <meta name="description" content="Kevin Webb — Software engineer in San Diego. Live GitHub Pages apps, Peaches Abroad travel blog, Webb Ventures videos, GitHub, and LinkedIn.">
+  <meta property="og:title" content="KW-01 // Kevin Webb">
+  <meta property="og:description" content="Live GitHub Pages apps, travel blog, soccer & travel videos, and code.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinlwebb.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Compact Top Bar: View Switcher + Theme Toggle -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <span class="status-pill">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="profileLocation">San Diego, CA</span>
-        </span>
-      </div>
+  <div class="grain" aria-hidden="true"></div>
 
-      <nav class="mode-switcher" aria-label="Layout style">
-        <button type="button" class="mode-btn is-active" data-set-view="bento" title="Bento dashboard view">
-          <span aria-hidden="true">▦</span> Bento
-        </button>
-        <button type="button" class="mode-btn" data-set-view="links" title="Simple Linktree list view">
-          <span aria-hidden="true">☰</span> Quick Links
-        </button>
-        <button type="button" class="mode-btn" data-set-view="notebook" title="Grid-paper editorial view">
-          <span aria-hidden="true">✎</span> Notebook
-        </button>
-      </nav>
-
-      <div class="topbar-right">
-        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark mode">
-          <span id="themeIcon" aria-hidden="true">☾</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Hero Identity Block -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-identity">
-        <div class="avatar-ring">
-          <img
-            id="profileAvatar"
-            src="https://avatars.githubusercontent.com/u/29305664?v=4"
-            alt="Kevin Webb"
-            width="84"
-            height="84"
-          >
+  <div class="viewport-frame">
+    <div class="chassis">
+      <!-- TOP HARDWARE BEZEL: Live San Diego Telemetry & Tactile Switches -->
+      <header class="bezel-top">
+        <div class="bezel-group">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span class="mono-label strong">KW-01</span>
+          <span class="sep">/</span>
+          <span class="mono-label">SAN DIEGO, CA</span>
+          <span class="sep hide-sm">/</span>
+          <span class="mono-label hide-sm" id="sdClock">--:--:-- PST</span>
+          <span class="sep hide-md">/</span>
+          <span class="mono-label dim hide-md" id="cursorCoords">X:000 Y:000</span>
         </div>
-        <div class="hero-copy">
-          <h1 class="signature" id="profileName">Kevin Webb</h1>
-          <p class="hero-tagline" id="profileTagline">Software engineer, soccer fan, traveler &amp; builder.</p>
-          <p class="hero-bio" id="profileBio">Building data tools, exploring new places with my wife, and organizing soccer in San Diego.</p>
+
+        <div class="bezel-controls">
+          <button type="button" class="hw-key sm" id="sfxToggle" aria-pressed="true" title="Toggle mechanical click sound (M)">
+            <span class="key-led on" id="sfxLed"></span>SFX
+          </button>
+          <button type="button" class="hw-key sm" id="themeToggle" title="Switch chassis finish (T)">
+            <span id="themeLabel">SILVER</span>
+          </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Instant Social Icon Strip (always 1 tap away on desktop & mobile) -->
-      <div class="quick-icon-row" id="quickIconRow" aria-label="Quick social links"></div>
-    </section>
-
-    <!-- VIEW 1 & 3: BENTO / NOTEBOOK DASHBOARD -->
-    <main class="bento-grid" id="bentoView">
-      <!-- Card 1: Live GitHub Pages Apps (Spans 2 columns on desktop) -->
-      <section class="card card-pages span-2" aria-labelledby="heading-pages">
-        <div class="card-head">
-          <div>
-            <span class="eyebrow">Auto-updated with GitHub Actions ▶</span>
-            <h2 id="heading-pages">Live GitHub Pages</h2>
+      <!-- MAIN SINGLE-VIEW DECK -->
+      <div class="deck-grid">
+        <!-- LEFT COLUMN: Identity, Live Pitch/Signal Scope, Core Actions -->
+        <aside class="panel panel-identity">
+          <div class="id-top">
+            <div class="avatar-frame">
+              <img
+                id="profileAvatar"
+                src="https://avatars.githubusercontent.com/u/29305664?v=4"
+                alt="Kevin Webb"
+                width="76"
+                height="76"
+              >
+              <span class="corner tl"></span>
+              <span class="corner tr"></span>
+              <span class="corner bl"></span>
+              <span class="corner br"></span>
+            </div>
+            <div class="id-title">
+              <div class="spec-code">SYS.00 // OPERATOR</div>
+              <h1 id="profileName">KEVIN WEBB</h1>
+              <p class="id-role">ENG · SOCCER · TRAVEL · DATA</p>
+            </div>
           </div>
-          <a href="https://github.com/kevinlwebb?tab=repositories" target="_blank" rel="noopener noreferrer" class="mini-link">All repos ↗</a>
-        </div>
-        <div class="pages-grid" id="pagesGrid"></div>
-      </section>
 
-      <!-- Card 2: Peaches Abroad (Postcard Travel Card) -->
-      <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="card card-travel" aria-label="Peaches Abroad travel blog">
-        <div class="stamp" aria-hidden="true">POSTCARD · ✈️</div>
-        <div class="travel-body">
-          <span class="eyebrow-warm">Travel Blog</span>
-          <h2>Peaches Abroad</h2>
-          <p>Trip stories, itineraries &amp; adventures written with my wife on Medium.</p>
-        </div>
-        <div class="card-footer-link">
-          <span class="mono">medium.com/@peachesabroad</span>
-          <span class="arrow">→</span>
-        </div>
-      </a>
+          <p class="id-bio" id="profileBio">
+            Building data tools, exploring new places with my wife, and organizing soccer in San Diego.
+          </p>
 
-      <!-- Card 3: Webb Ventures (Media & Video Hub) -->
-      <section class="card card-media" aria-labelledby="heading-media">
-        <div class="card-head">
-          <div>
-            <span class="eyebrow">Videos &amp; Photos ⁕</span>
-            <h2 id="heading-media">Webb Ventures</h2>
+          <!-- Live Interactive Signal / Pitch Telemetry Scope -->
+          <div class="scope-module" title="Move cursor across the deck or click to ping signal">
+            <div class="scope-head">
+              <span class="spec-code">OSC // LIVE TELEMETRY</span>
+              <span class="spec-code accent" id="scopeStatus">32.7157°N 117.1611°W</span>
+            </div>
+            <canvas id="signalCanvas" width="320" height="86" aria-hidden="true"></canvas>
+            <div class="lcd-readout" id="lcdReadout">READY — SELECT ANY CHANNEL OR LINK</div>
           </div>
-        </div>
-        <div class="stack-links" id="mediaLinks"></div>
-      </section>
 
-      <!-- Card 4: Code, Work & Demos (Developer Card) -->
-      <section class="card card-code" aria-labelledby="heading-code">
-        <div class="card-head">
-          <div>
-            <span class="eyebrow">Code &amp; Career ⌘</span>
-            <h2 id="heading-code">Elsewhere</h2>
+          <!-- Hardware Channel Filter Keys -->
+          <div class="channel-bar" role="tablist" aria-label="Filter links">
+            <button type="button" class="hw-key is-active" data-filter="all"><span class="k-num">1</span>ALL</button>
+            <button type="button" class="hw-key" data-filter="pages"><span class="k-num">2</span>PAGES</button>
+            <button type="button" class="hw-key" data-filter="media"><span class="k-num">3</span>MEDIA</button>
+            <button type="button" class="hw-key" data-filter="code"><span class="k-num">4</span>CODE</button>
           </div>
-          <span class="repo-badge mono" id="ghRepoBadge">@kevinlwebb</span>
-        </div>
-        <div class="stack-links" id="codeLinks"></div>
-      </section>
 
-      <!-- Card 5: Outside of Work (Personal Snapshot) -->
-      <section class="card card-about" aria-labelledby="heading-about">
-        <div class="card-head">
-          <div>
-            <span class="eyebrow">Currently ☺</span>
-            <h2 id="heading-about">Outside of work</h2>
+          <!-- Bottom Quick Keys -->
+          <div class="id-footer">
+            <button type="button" class="hw-key full" id="copySiteBtn">COPY HUB URL</button>
+            <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer" class="hw-key accent-key">GITHUB ↗</a>
           </div>
-        </div>
-        <ul class="interest-pills" id="interestPills"></ul>
-        <div class="about-actions">
-          <button type="button" class="copy-btn" id="copySiteBtn">Copy hub link</button>
-          <span class="mono muted-sm" id="copyFeedback" aria-live="polite"></span>
-        </div>
-      </section>
-    </main>
+        </aside>
 
-    <!-- VIEW 2: ULTRA-CLEAN QUICK LINKS (ELEVATED LINKTREE) -->
-    <section class="links-view" id="linksView" hidden aria-label="All links">
-      <div class="links-section">
-        <h2 class="links-heading">Links &amp; Socials</h2>
-        <div class="linktree-list" id="quickSocialList"></div>
+        <!-- RIGHT COLUMN: Encapsulated 2-Rack Link Matrix -->
+        <main class="rack-column">
+          <!-- RACK 1: LIVE GITHUB PAGES -->
+          <section class="panel panel-rack" id="rackPages" aria-labelledby="h-pages">
+            <div class="rack-head">
+              <div class="rack-title-wrap">
+                <span class="spec-code">CH.01 // AUTO-UPDATED VIA ACTIONS</span>
+                <h2 id="h-pages">LIVE GITHUB PAGES</h2>
+              </div>
+              <span class="count-tag" id="pagesCount">05 LIVE</span>
+            </div>
+            <div class="pages-matrix" id="pagesMatrix"></div>
+          </section>
+
+          <!-- RACK 2: SOCIALS, TRAVEL & CODE -->
+          <section class="panel panel-rack" id="rackSocial" aria-labelledby="h-social">
+            <div class="rack-head">
+              <div class="rack-title-wrap">
+                <span class="spec-code">CH.02 // DIRECT CHANNELS</span>
+                <h2 id="h-social">LINKS &amp; SOCIALS</h2>
+              </div>
+              <span class="count-tag" id="ghRepoBadge">@KEVINLWEBB</span>
+            </div>
+            <div class="social-matrix" id="socialMatrix"></div>
+          </section>
+        </main>
       </div>
-      <div class="links-section">
-        <h2 class="links-heading">Live GitHub Pages</h2>
-        <div class="linktree-list" id="quickPagesList"></div>
-      </div>
-    </section>
 
-    <footer class="site-footer">
-      <span>Designed &amp; built by Kevin Webb · © <span id="yearNow">2026</span></span>
-      <span class="mono">HTML · CSS · Vanilla JS</span>
-    </footer>
+      <!-- BOTTOM STATUS BEZEL -->
+      <footer class="bezel-bottom">
+        <span class="mono-label dim">KEYS: [1-4] FILTER · [T] FINISH · [M] SFX</span>
+        <span class="mono-label dim">© <span id="yearNow">2026</span> KEVIN WEBB</span>
+      </footer>
+    </div>
   </div>
 
   <script src="js/config.js"></script>

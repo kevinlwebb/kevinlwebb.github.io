@@ -4,186 +4,308 @@
   const cfg = window.SITE_CONFIG;
   if (!cfg) return;
 
-  const ICONS = {
-    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>',
-    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z"/></svg>',
-    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.6 12 3.6 12 3.6s-7.55 0-9.4.48A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.48 9.4.48 9.4.48s7.55 0 9.4-.48a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
-    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2-2.74V9.4a6.33 6.33 0 1 0 5.45 6.27V8.73a8.16 8.16 0 0 0 4.77 1.52V6.84c-.34 0-.67-.05-1-.15Z"/></svg>',
-    peach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.5-1.5 7-5.2 7-9.2A5.3 5.3 0 0 0 13.7 5.5c-1.1 0-1.7.5-1.7.5s-.6-.5-1.7-.5A5.3 5.3 0 0 0 5 10.8C5 14.8 7.5 18.5 12 20Z"/><path d="M12 6c0-2 1.5-3.5 3.5-3.5"/></svg>',
-    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="23 7 17 12 23 17 23 7"/></svg>',
-  };
+  /* ========================================================================
+     1. Synthesized Mechanical Click (Web Audio API — zero audio files)
+     ======================================================================== */
+  let sfxEnabled = true;
+  let audioCtx = null;
 
-  // Populate Hero
-  document.getElementById("profileName").textContent = cfg.profile.name;
-  document.getElementById("profileTagline").textContent = cfg.profile.tagline;
+  function playClick(freq = 640, dur = 0.025) {
+    if (!sfxEnabled) return;
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return;
+    try {
+      if (!audioCtx) audioCtx = new Ctor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + dur);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    } catch (e) {}
+  }
+
+  /* ========================================================================
+     2. Live San Diego Clock & Cursor Telemetry
+     ======================================================================== */
+  const clockEl = document.getElementById("sdClock");
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+        timeZoneName: "short",
+      }).format(now);
+      clockEl.textContent = parts;
+    } catch (e) {}
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  const coordsEl = document.getElementById("cursorCoords");
+  let pointerEnergy = 0.25;
+  window.addEventListener("pointermove", (e) => {
+    if (coordsEl) {
+      const x = String(Math.round(e.clientX)).padStart(3, "0");
+      const y = String(Math.round(e.clientY)).padStart(3, "0");
+      coordsEl.textContent = `X:${x} Y:${y}`;
+    }
+    pointerEnergy = Math.min(1.0, pointerEnergy + 0.05);
+  });
+
+  /* ========================================================================
+     3. Live Oscilloscope / Signal Telemetry Canvas
+     ======================================================================== */
+  const canvas = document.getElementById("signalCanvas");
+  const lcdEl = document.getElementById("lcdReadout");
+  let waveFreq = 0.032;
+  let wavePhase = 0;
+  let pingPulse = 0;
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    const draw = () => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle schematic grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= w; gx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(gx + 0.5, 0);
+        ctx.lineTo(gx + 0.5, h);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2 + 0.5);
+      ctx.lineTo(w, h / 2 + 0.5);
+      ctx.stroke();
+
+      // Primary telemetry waveform
+      const amp = 12 + pointerEnergy * 18 + pingPulse * 14;
+      ctx.strokeStyle = "#ff4d00";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const env = Math.sin((x / w) * Math.PI);
+        const y =
+          h / 2 +
+          Math.sin(x * waveFreq + wavePhase) * amp * env +
+          Math.cos(x * waveFreq * 2.3 - wavePhase * 1.4) * (amp * 0.32) * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Secondary harmonic trace
+      ctx.strokeStyle = "rgba(34, 197, 94, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const env = Math.sin((x / w) * Math.PI);
+        const y = h / 2 + Math.sin(x * (waveFreq * 0.7) - wavePhase * 0.8) * (amp * 0.55) * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      wavePhase += 0.045 + pointerEnergy * 0.04;
+      pointerEnergy = Math.max(0.22, pointerEnergy * 0.975);
+      pingPulse = Math.max(0, pingPulse * 0.92);
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+
+    canvas.addEventListener("click", () => {
+      pingPulse = 1.0;
+      playClick(880, 0.04);
+      setLcd("PING // SIGNAL LOCKED — SAN DIEGO");
+    });
+  }
+
+  function setLcd(text) {
+    if (lcdEl) lcdEl.textContent = text.toUpperCase();
+  }
+
+  /* ========================================================================
+     4. Populate Racks from config.js
+     ======================================================================== */
+  document.getElementById("profileName").textContent = cfg.profile.name.toUpperCase();
   document.getElementById("profileBio").textContent = cfg.profile.bio;
-  document.getElementById("profileLocation").textContent = cfg.profile.location;
   document.getElementById("profileAvatar").src = cfg.profile.avatar;
   document.getElementById("yearNow").textContent = String(new Date().getFullYear());
 
-  // Quick Social Icon Strip
-  const quickRow = document.getElementById("quickIconRow");
-  quickRow.innerHTML = cfg.socialLinks
-    .map(
-      (item) => `
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="quick-pill">
-        ${ICONS[item.icon] || ""}
-        <span>${item.title}</span>
-      </a>`
-    )
-    .join("");
-
-  // Live GitHub Pages Grid (Bento)
-  const pagesGrid = document.getElementById("pagesGrid");
-  pagesGrid.innerHTML = cfg.githubPages
-    .map(
-      (p) => `
-      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="page-tile" style="--tile-accent:${p.accent}">
-        <div class="page-tile-top">
-          <span class="page-title-wrap">
-            <span class="tile-dot" aria-hidden="true"></span>
-            <span>${p.name}</span>
-          </span>
-          <span class="tile-tag">${p.tag}</span>
-        </div>
-        <p class="page-desc">${p.desc}</p>
-      </a>`
-    )
-    .join("");
-
-  // Media Links (Webb Ventures card)
-  const renderStackRow = (item) => `
-    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="stack-row">
-      <div class="stack-row-left">
-        <span class="row-icon">${ICONS[item.icon] || ""}</span>
-        <div style="min-width:0">
-          <div class="row-title">${item.title}</div>
-          <div class="row-sub">${item.subtitle}</div>
-        </div>
-      </div>
-      <span class="row-arrow" aria-hidden="true">↗</span>
-    </a>`;
-
-  document.getElementById("mediaLinks").innerHTML = cfg.socialLinks
-    .filter((l) => l.category === "media")
-    .map(renderStackRow)
-    .join("");
-
-  document.getElementById("codeLinks").innerHTML = cfg.socialLinks
-    .filter((l) => l.category === "code" || l.category === "work")
-    .map(renderStackRow)
-    .join("");
-
-  // Outside of Work Pills
-  document.getElementById("interestPills").innerHTML = cfg.outsideWork
-    .map((i) => `<li>${i.emoji} ${i.label}</li>`)
-    .join("");
-
-  // Quick Links View (Elevated Linktree)
-  document.getElementById("quickSocialList").innerHTML = cfg.socialLinks
-    .map(
-      (item) => `
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="lt-card">
-        <div class="stack-row-left">
-          <span class="row-icon">${ICONS[item.icon] || ""}</span>
-          <div style="min-width:0">
-            <div class="row-title">${item.title}</div>
-            <div class="row-sub">${item.subtitle}</div>
-          </div>
-        </div>
-        <span class="tile-tag">${item.badge}</span>
-      </a>`
-    )
-    .join("");
-
-  document.getElementById("quickPagesList").innerHTML = cfg.githubPages
-    .map(
-      (p) => `
-      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="lt-card">
-        <div class="stack-row-left">
-          <span class="tile-dot" style="background:${p.accent};width:10px;height:10px" aria-hidden="true"></span>
-          <div style="min-width:0">
-            <div class="row-title">${p.name}</div>
-            <div class="row-sub">${p.desc}</div>
-          </div>
-        </div>
-        <span class="tile-tag">${p.tag}</span>
-      </a>`
-    )
-    .join("");
-
-  // 3-Mode View Switcher (Bento | Quick Links | Notebook)
-  const rootEl = document.documentElement;
-  const bentoView = document.getElementById("bentoView");
-  const linksView = document.getElementById("linksView");
-  const modeBtns = document.querySelectorAll("[data-set-view]");
-
-  function setView(mode) {
-    rootEl.setAttribute("data-view", mode);
-    const isLinks = mode === "links";
-    bentoView.hidden = isLinks;
-    linksView.hidden = !isLinks;
-    modeBtns.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-set-view") === mode);
-    });
-    try { localStorage.setItem("kw-view-mode", mode); } catch (e) {}
+  const pagesCount = document.getElementById("pagesCount");
+  if (pagesCount) {
+    pagesCount.textContent = String(cfg.githubPages.length).padStart(2, "0") + " LIVE";
   }
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setView(btn.getAttribute("data-set-view")));
+  const pagesMatrix = document.getElementById("pagesMatrix");
+  pagesMatrix.innerHTML = cfg.githubPages
+    .map(
+      (p, i) => `
+      <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="rack-slot" style="--slot-color:${p.accent}" data-lcd="LAUNCH // ${p.name} (${p.tag})">
+        <div class="slot-top">
+          <span class="slot-name-wrap">
+            <span class="slot-led" aria-hidden="true"></span>
+            <span>${p.name}</span>
+          </span>
+          <span class="slot-arrow" aria-hidden="true">0${i + 1} ↗</span>
+        </div>
+        <p class="slot-desc">${p.desc}</p>
+      </a>`
+    )
+    .join("");
+
+  const CODE_MAP = {
+    peaches: "BLG",
+    "youtube-personal": "YT1",
+    instagram: "IG",
+    tiktok: "TT",
+    github: "GH",
+    "youtube-demos": "YT2",
+    linkedin: "IN",
+  };
+
+  const socialMatrix = document.getElementById("socialMatrix");
+  socialMatrix.innerHTML = cfg.socialLinks
+    .map((item) => {
+      const group = item.category === "code" || item.category === "work" ? "code" : "media";
+      return `
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="link-key" data-group="${group}" data-lcd="${item.title} // ${item.subtitle}">
+        <div class="link-key-left">
+          <span class="link-code">${CODE_MAP[item.id] || "LNK"}</span>
+          <div style="min-width:0">
+            <div class="link-title">${item.title}</div>
+            <div class="link-handle">${item.handle}</div>
+          </div>
+        </div>
+        <span class="slot-arrow" aria-hidden="true">↗</span>
+      </a>`;
+    })
+    .join("");
+
+  // Hover feedback on LCD + subtle wave shift
+  document.querySelectorAll("[data-lcd]").forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      setLcd(el.getAttribute("data-lcd"));
+      waveFreq = 0.048;
+      pointerEnergy = Math.min(1, pointerEnergy + 0.35);
+    });
+    el.addEventListener("mouseleave", () => {
+      waveFreq = 0.032;
+    });
+    el.addEventListener("click", () => playClick(720, 0.025));
   });
 
-  try {
-    const savedView = localStorage.getItem("kw-view-mode");
-    if (savedView && ["bento", "links", "notebook"].includes(savedView)) {
-      setView(savedView);
-    }
-  } catch (e) {}
+  /* ========================================================================
+     5. Channel Filter Keys (ALL | PAGES | MEDIA | CODE)
+     ======================================================================== */
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const rackPages = document.getElementById("rackPages");
+  const rackSocial = document.getElementById("rackSocial");
+  const socialLinksEls = document.querySelectorAll("#socialMatrix .link-key");
 
-  // Light / Dark Mode Toggle
-  const themeToggle = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
+  function applyFilter(mode) {
+    filterBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === mode));
+    rackPages.classList.toggle("is-dimmed", mode === "media" || mode === "code");
+    rackSocial.classList.toggle("is-dimmed", mode === "pages");
+
+    socialLinksEls.forEach((el) => {
+      const grp = el.dataset.group;
+      const muted = (mode === "media" && grp !== "media") || (mode === "code" && grp !== "code");
+      el.classList.toggle("is-muted", muted);
+    });
+
+    pingPulse = 0.8;
+    setLcd(`FILTER // CHANNEL: ${mode}`);
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playClick(540, 0.022);
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  /* ========================================================================
+     6. Theme Finish Toggle (OBSIDIAN / SILVER) & SFX Toggle & Copy URL
+     ======================================================================== */
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
 
   function setTheme(theme) {
     rootEl.setAttribute("data-theme", theme);
-    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-    try { localStorage.setItem("kw-theme", theme); } catch (e) {}
+    themeLabel.textContent = theme === "dark" ? "SILVER" : "OBSIDIAN";
+    try { localStorage.setItem("kw01-theme", theme); } catch (e) {}
   }
 
   try {
-    const savedTheme = localStorage.getItem("kw-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      setTheme(savedTheme);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-    }
+    const saved = localStorage.getItem("kw01-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
   } catch (e) {}
 
-  themeToggle.addEventListener("click", () => {
+  themeBtn.addEventListener("click", () => {
+    playClick(460, 0.028);
     const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
     setTheme(next);
+    setLcd(`CHASSIS // ${next === "dark" ? "MATTE OBSIDIAN" : "WARM SILVER"}`);
   });
 
-  // Copy Hub Link
+  const sfxBtn = document.getElementById("sfxToggle");
+  const sfxLed = document.getElementById("sfxLed");
+  sfxBtn.addEventListener("click", () => {
+    sfxEnabled = !sfxEnabled;
+    sfxBtn.setAttribute("aria-pressed", String(sfxEnabled));
+    sfxLed.classList.toggle("on", sfxEnabled);
+    if (sfxEnabled) playClick(780, 0.025);
+    setLcd(`AUDIO // SFX ${sfxEnabled ? "ENABLED" : "MUTED"}`);
+  });
+
   const copyBtn = document.getElementById("copySiteBtn");
-  const copyFeedback = document.getElementById("copyFeedback");
   copyBtn.addEventListener("click", () => {
-    const url = "https://kevinlwebb.github.io/";
+    playClick(820, 0.028);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(() => {});
+      navigator.clipboard.writeText("https://kevinlwebb.github.io/").catch(() => {});
     }
-    copyFeedback.textContent = "Copied!";
-    setTimeout(() => { copyFeedback.textContent = ""; }, 1600);
+    copyBtn.textContent = "COPIED ✓";
+    setLcd("CLIPBOARD // HTTPS://KEVINLWEBB.GITHUB.IO/");
+    setTimeout(() => { copyBtn.textContent = "COPY HUB URL"; }, 1400);
   });
 
-  // Live GitHub Public Repo Count (graceful fallback)
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "1") { playClick(540); applyFilter("all"); }
+    if (e.key === "2") { playClick(540); applyFilter("pages"); }
+    if (e.key === "3") { playClick(540); applyFilter("media"); }
+    if (e.key === "4") { playClick(540); applyFilter("code"); }
+    if (e.key.toLowerCase() === "t") themeBtn.click();
+    if (e.key.toLowerCase() === "m") sfxBtn.click();
+  });
+
+  // Live GitHub public repo count
   if (window.fetch && cfg.profile.githubUsername) {
     fetch(`https://api.github.com/users/${cfg.profile.githubUsername}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && typeof data.public_repos === "number") {
-          document.getElementById("ghRepoBadge").textContent = `${data.public_repos} public repos`;
+          document.getElementById("ghRepoBadge").textContent = `${data.public_repos} PUBLIC REPOS`;
         }
       })
       .catch(() => {});
