@@ -1,399 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-view="bento">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>webbspace | Kevin Webb</title>
-  <meta name="description" content="Kevin Webb's retro MySpace & classic Facebook inspired link hub — Peaches Abroad travel blog, Webb Ventures videos, GitHub, and WebbSpaceIM chat.">
-  <meta property="og:title" content="webbspace | Kevin Webb">
-  <meta property="og:description" content="Travel blog with my wife, soccer & travel videos, code, and interactive WebbSpaceIM.">
+  <title>Kevin Webb — Personal Hub</title>
+  <meta name="description" content="Kevin Webb's personal hub — live GitHub Pages apps, Peaches Abroad travel blog, Webb Ventures videos, GitHub, and LinkedIn.">
+  <meta property="og:title" content="Kevin Webb — Personal Hub">
+  <meta property="og:description" content="Live GitHub Pages projects, travel blog, soccer & travel videos, and links.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinlwebb.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Classic Blue Top Bar -->
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <div class="nav-left">
-        <a href="#top" class="brand-logo">webbspace</a>
+  <div class="page-shell">
+    <!-- Compact Top Bar: View Switcher + Theme Toggle -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="profileLocation">San Diego, CA</span>
+        </span>
       </div>
-      <div class="nav-right">
-        <form class="nav-search" role="search" onsubmit="return false;">
-          <input type="search" id="wallSearch" placeholder="Search..." aria-label="Search Kevin's links">
-          <button type="submit" aria-label="Search">🔍</button>
-        </form>
+
+      <nav class="mode-switcher" aria-label="Layout style">
+        <button type="button" class="mode-btn is-active" data-set-view="bento" title="Bento dashboard view">
+          <span aria-hidden="true">▦</span> Bento
+        </button>
+        <button type="button" class="mode-btn" data-set-view="links" title="Simple Linktree list view">
+          <span aria-hidden="true">☰</span> Quick Links
+        </button>
+        <button type="button" class="mode-btn" data-set-view="notebook" title="Grid-paper editorial view">
+          <span aria-hidden="true">✎</span> Notebook
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Clean 2-Column Classic Profile Layout -->
-  <div class="page-wrapper" id="top">
-
-    <!-- LEFT SIDEBAR -->
-    <aside class="col-left">
-      <!-- Profile Photo -->
-      <div class="profile-photo-box">
-        <img
-          src="https://avatars.githubusercontent.com/u/29305664?v=4"
-          alt="Kevin Webb"
-          class="profile-photo"
-          width="196"
-          height="196"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        >
-        <div class="profile-photo-fallback" aria-hidden="true">KW</div>
-        <div class="online-status">
-          <span class="online-icon" aria-hidden="true">●</span>
-          <span>Online Now!</span>
+    <!-- Hero Identity Block -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-identity">
+        <div class="avatar-ring">
+          <img
+            id="profileAvatar"
+            src="https://avatars.githubusercontent.com/u/29305664?v=4"
+            alt="Kevin Webb"
+            width="84"
+            height="84"
+          >
+        </div>
+        <div class="hero-copy">
+          <h1 class="signature" id="profileName">Kevin Webb</h1>
+          <p class="hero-tagline" id="profileTagline">Software engineer, soccer fan, traveler &amp; builder.</p>
+          <p class="hero-bio" id="profileBio">Building data tools, exploring new places with my wife, and organizing soccer in San Diego.</p>
         </div>
       </div>
 
-      <!-- Classic Facebook Action Links -->
-      <ul class="action-list">
-        <li>
-          <button type="button" class="action-link-btn" id="btnSendMsg">Send Kevin a Message</button>
-        </li>
-        <li>
-          <button type="button" class="action-link-btn" id="btnPoke">
-            Poke Kevin <span class="poke-count" id="pokeCount"></span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="action-link-btn" id="btnAddFriend">
-            <span id="friendLabel">Add as Friend</span>
-          </button>
-        </li>
-      </ul>
+      <!-- Instant Social Icon Strip (always 1 tap away on desktop & mobile) -->
+      <div class="quick-icon-row" id="quickIconRow" aria-label="Quick social links"></div>
+    </section>
 
-      <!-- Compact MySpace Info Box -->
-      <section class="retro-box myspace-box">
-        <div class="retro-box-header blue-header">Kevin's Info</div>
-        <div class="info-table">
-          <div class="info-row">
-            <span class="info-label">Mood:</span> ✈️ wandering
+    <!-- VIEW 1 & 3: BENTO / NOTEBOOK DASHBOARD -->
+    <main class="bento-grid" id="bentoView">
+      <!-- Card 1: Live GitHub Pages Apps (Spans 2 columns on desktop) -->
+      <section class="card card-pages span-2" aria-labelledby="heading-pages">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Auto-updated with GitHub Actions ▶</span>
+            <h2 id="heading-pages">Live GitHub Pages</h2>
           </div>
-          <div class="info-row">
-            <span class="info-label">Into:</span> Travel, soccer, code
-          </div>
-          <div class="info-row" id="sidebarGhStat">
-            <span class="info-label">GitHub:</span> <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer">@kevinlwebb</a>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Last Login:</span> <span id="lastLoginDate">Today</span>
-          </div>
+          <a href="https://github.com/kevinlwebb?tab=repositories" target="_blank" rel="noopener noreferrer" class="mini-link">All repos ↗</a>
         </div>
+        <div class="pages-grid" id="pagesGrid"></div>
       </section>
 
-      <!-- Compact Retro Profile Song -->
-      <section class="retro-box">
-        <div class="music-inner">
-          <button type="button" class="music-play-btn" id="musicToggle" aria-label="Play retro profile song">▶</button>
-          <div class="music-meta">
-            <div class="music-title">♫ Profile Song</div>
-            <div class="music-sub" id="musicStatus">2006 Lo-Fi</div>
+      <!-- Card 2: Peaches Abroad (Postcard Travel Card) -->
+      <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="card card-travel" aria-label="Peaches Abroad travel blog">
+        <div class="stamp" aria-hidden="true">POSTCARD · ✈️</div>
+        <div class="travel-body">
+          <span class="eyebrow-warm">Travel Blog</span>
+          <h2>Peaches Abroad</h2>
+          <p>Trip stories, itineraries &amp; adventures written with my wife on Medium.</p>
+        </div>
+        <div class="card-footer-link">
+          <span class="mono">medium.com/@peachesabroad</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <!-- Card 3: Webb Ventures (Media & Video Hub) -->
+      <section class="card card-media" aria-labelledby="heading-media">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Videos &amp; Photos ⁕</span>
+            <h2 id="heading-media">Webb Ventures</h2>
           </div>
         </div>
-      </section>
-    </aside>
-
-    <!-- MAIN COLUMN -->
-    <main class="col-center">
-      <!-- Poke / Friend Alert -->
-      <div class="retro-alert" id="retroAlert" hidden></div>
-
-      <!-- Name + Short Status -->
-      <div class="profile-header">
-        <h1 class="profile-name">
-          Kevin Webb
-          <span class="status-update">is traveling, filming soccer, or coding.</span>
-        </h1>
-      </div>
-
-      <!-- Iconic MySpace Network Box -->
-      <div class="extended-network-banner">
-        Kevin is in your extended network
-      </div>
-
-      <!-- Profile Tabs -->
-      <div class="profile-tabs" role="tablist" aria-label="Profile sections">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="wall">Wall</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="links">Top 7</button>
-      </div>
-
-      <!-- TAB 1: WALL -->
-      <section class="tab-panel is-active" id="tab-wall" role="tabpanel">
-        <!-- Minimal Classic Wall Composer -->
-        <form class="wall-composer" id="wallForm">
-          <textarea id="wallInput" rows="1" placeholder="Write something on Kevin's wall..." aria-label="Write on Kevin's wall"></textarea>
-          <button type="submit" class="fb-btn">Post</button>
-        </form>
-
-        <!-- Compact Filter Strip -->
-        <div class="wall-filter-strip">
-          <button type="button" class="wf-pill is-active" data-wall-filter="all">All</button>
-          <button type="button" class="wf-pill" data-wall-filter="travel">Travel</button>
-          <button type="button" class="wf-pill" data-wall-filter="video">Videos</button>
-          <button type="button" class="wf-pill" data-wall-filter="code">Code &amp; Work</button>
-        </div>
-
-        <!-- Guest Wall Posts -->
-        <div id="userWallPosts"></div>
-
-        <!-- Clean, Punchy Link Feed -->
-        <div class="wall-feed" id="wallFeed">
-
-          <!-- 1. Peaches Abroad (Medium) -->
-          <article class="wall-post" data-cat="travel" data-search="peaches abroad travel blog wife medium">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> &amp; his wife write at <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer">Peaches Abroad</a>
-              </div>
-              <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="link-attachment attach-peaches">
-                <div class="attach-icon">🍑</div>
-                <div class="attach-info">
-                  <div class="attach-title">Peaches Abroad — Travel Blog</div>
-                  <div class="attach-desc">medium.com/@peachesabroad · Stories &amp; itineraries</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="peaches">Like</button>
-                <span class="like-tally" data-tally-for="peaches"></span> ·
-                <button type="button" class="comment-toggle" data-im-prompt="Tell me about Peaches Abroad!">Message</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. Webb Ventures YouTube -->
-          <article class="wall-post" data-cat="travel video" data-search="youtube webb ventures personal travel soccer vlogs">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> posts travel &amp; soccer videos on <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer">YouTube</a>
-              </div>
-              <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer" class="link-attachment attach-yt">
-                <div class="attach-icon">▶</div>
-                <div class="attach-info">
-                  <div class="attach-title">Webb Ventures</div>
-                  <div class="attach-desc">youtube.com/@thewebbventures · Travel &amp; soccer</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="yt-personal">Like</button>
-                <span class="like-tally" data-tally-for="yt-personal"></span> ·
-                <button type="button" class="comment-toggle" data-im-prompt="What soccer and travel videos do you make?">Message</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. TikTok -->
-          <article class="wall-post" data-cat="travel video" data-search="tiktok webbventures travel soccer clips">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> shares short clips on <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer">TikTok</a>
-              </div>
-              <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer" class="link-attachment attach-tt">
-                <div class="attach-icon">🎵</div>
-                <div class="attach-info">
-                  <div class="attach-title">@webbventures</div>
-                  <div class="attach-desc">tiktok.com/@webbventures · Travel &amp; soccer clips</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="tiktok">Like</button>
-                <span class="like-tally" data-tally-for="tiktok"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. Instagram -->
-          <article class="wall-post" data-cat="travel video" data-search="instagram webbventures photos travel soccer">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> posts photos on <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              </div>
-              <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer" class="link-attachment attach-ig">
-                <div class="attach-icon">📸</div>
-                <div class="attach-info">
-                  <div class="attach-title">@webbventures</div>
-                  <div class="attach-desc">instagram.com/webbventures · Trips &amp; stadiums</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="instagram">Like</button>
-                <span class="like-tally" data-tally-for="instagram"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. GitHub -->
-          <article class="wall-post" data-cat="code" data-search="github code repos python kevinlwebb">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> builds things on <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-              <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer" class="link-attachment attach-gh">
-                <div class="attach-icon">🐙</div>
-                <div class="attach-info">
-                  <div class="attach-title">@kevinlwebb <span class="gh-pill" id="wallGhPill">Code</span></div>
-                  <div class="attach-desc">github.com/kevinlwebb · Repos &amp; experiments</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="github">Like</button>
-                <span class="like-tally" data-tally-for="github"></span> ·
-                <button type="button" class="comment-toggle" data-im-prompt="Show me your GitHub projects!">Message</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. Project Demos YouTube -->
-          <article class="wall-post" data-cat="code video" data-search="youtube project videos school github demos kevinwebb5418">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> showcases project demos on <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer">YouTube</a>
-              </div>
-              <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer" class="link-attachment attach-proj">
-                <div class="attach-icon">🛠️</div>
-                <div class="attach-info">
-                  <div class="attach-title">School &amp; GitHub Demos</div>
-                  <div class="attach-desc">youtube.com/@kevinwebb5418 · Build showcase</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="yt-projects">Like</button>
-                <span class="like-tally" data-tally-for="yt-projects"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. LinkedIn -->
-          <article class="wall-post" data-cat="code" data-search="linkedin work career kevinlwebb03">
-            <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="" class="post-avatar">
-            <div class="post-body">
-              <div class="post-headline">
-                <strong>Kevin Webb</strong> is on <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              </div>
-              <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer" class="link-attachment attach-li">
-                <div class="attach-icon">in</div>
-                <div class="attach-info">
-                  <div class="attach-title">Kevin Webb</div>
-                  <div class="attach-desc">linkedin.com/in/kevinlwebb03 · Work &amp; connect</div>
-                </div>
-              </a>
-              <div class="post-meta">
-                <button type="button" class="like-btn" data-post-id="linkedin">Like</button>
-                <span class="like-tally" data-tally-for="linkedin"></span>
-              </div>
-            </div>
-          </article>
-
-        </div>
+        <div class="stack-links" id="mediaLinks"></div>
       </section>
 
-      <!-- TAB 2: MYSPACE "TOP 7" GRID -->
-      <section class="tab-panel" id="tab-links" role="tabpanel" hidden>
-        <div class="blurb-box">
-          <div class="blurb-header">Kevin's Top 7</div>
-          <div class="top-friends-grid">
-            <a href="https://medium.com/@peachesabroad" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-peach">🍑</div>
-              <div class="friend-name">Peaches Abroad</div>
-              <div class="friend-role">Travel Blog</div>
-            </a>
-            <a href="https://www.youtube.com/@thewebbventures" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-yt">▶</div>
-              <div class="friend-name">Webb Ventures</div>
-              <div class="friend-role">Travel &amp; Soccer YT</div>
-            </a>
-            <a href="https://www.tiktok.com/@webbventures" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-tt">🎵</div>
-              <div class="friend-name">@webbventures</div>
-              <div class="friend-role">TikTok</div>
-            </a>
-            <a href="https://www.instagram.com/webbventures/" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-ig">📸</div>
-              <div class="friend-name">@webbventures</div>
-              <div class="friend-role">Instagram</div>
-            </a>
-            <a href="https://github.com/kevinlwebb" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-gh">🐙</div>
-              <div class="friend-name">@kevinlwebb</div>
-              <div class="friend-role">GitHub</div>
-            </a>
-            <a href="https://www.youtube.com/@kevinwebb5418" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-proj">🛠️</div>
-              <div class="friend-name">Project Videos</div>
-              <div class="friend-role">School &amp; GitHub YT</div>
-            </a>
-            <a href="https://www.linkedin.com/in/kevinlwebb03/" target="_blank" rel="noopener noreferrer" class="friend-tile">
-              <div class="friend-avatar tile-li">in</div>
-              <div class="friend-name">LinkedIn</div>
-              <div class="friend-role">Work</div>
-            </a>
+      <!-- Card 4: Code, Work & Demos (Developer Card) -->
+      <section class="card card-code" aria-labelledby="heading-code">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Code &amp; Career ⌘</span>
+            <h2 id="heading-code">Elsewhere</h2>
           </div>
+          <span class="repo-badge mono" id="ghRepoBadge">@kevinlwebb</span>
+        </div>
+        <div class="stack-links" id="codeLinks"></div>
+      </section>
+
+      <!-- Card 5: Outside of Work (Personal Snapshot) -->
+      <section class="card card-about" aria-labelledby="heading-about">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Currently ☺</span>
+            <h2 id="heading-about">Outside of work</h2>
+          </div>
+        </div>
+        <ul class="interest-pills" id="interestPills"></ul>
+        <div class="about-actions">
+          <button type="button" class="copy-btn" id="copySiteBtn">Copy hub link</button>
+          <span class="mono muted-sm" id="copyFeedback" aria-live="polite"></span>
         </div>
       </section>
     </main>
+
+    <!-- VIEW 2: ULTRA-CLEAN QUICK LINKS (ELEVATED LINKTREE) -->
+    <section class="links-view" id="linksView" hidden aria-label="All links">
+      <div class="links-section">
+        <h2 class="links-heading">Links &amp; Socials</h2>
+        <div class="linktree-list" id="quickSocialList"></div>
+      </div>
+      <div class="links-section">
+        <h2 class="links-heading">Live GitHub Pages</h2>
+        <div class="linktree-list" id="quickPagesList"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Designed &amp; built by Kevin Webb · © <span id="yearNow">2026</span></span>
+      <span class="mono">HTML · CSS · Vanilla JS</span>
+    </footer>
   </div>
 
-  <!-- FLOATING WEBBSPACEIM PRIVATE MESSAGE BOT -->
-  <section class="im-window" id="imWindow" aria-label="WebbSpaceIM Private Message Chat">
-    <div class="im-titlebar" id="imDragHandle">
-      <div class="im-title-left">
-        <span aria-hidden="true">💬</span>
-        <span>kevin - WebbSpaceIM</span>
-      </div>
-      <div class="im-window-controls">
-        <button type="button" class="im-ctrl-btn" id="imMinimizeBtn" aria-label="Minimize chat" title="Minimize">_</button>
-        <button type="button" class="im-ctrl-btn" id="imCloseBtn" aria-label="Close chat" title="Close">✕</button>
-      </div>
-    </div>
-
-    <div class="im-peer-bar">
-      <img src="https://avatars.githubusercontent.com/u/29305664?v=4" alt="Kevin" class="im-peer-avatar">
-      <div class="im-peer-info">
-        <div class="im-peer-name"><span class="im-green-dot">●</span> kevin</div>
-        <div class="im-peer-sub">Online · Ask me anything</div>
-      </div>
-      <button type="button" class="im-clear-btn" id="imClearBtn" title="Reset chat">Reset</button>
-    </div>
-
-    <div class="im-log" id="imLog" aria-live="polite"></div>
-    <div class="im-typing" id="imTyping" hidden>kevin is typing...</div>
-
-    <div class="im-quick-prompts" aria-label="Quick messages">
-      <button type="button" class="im-chip" data-im-send="Tell me about your travel blog!">✈️ Blog</button>
-      <button type="button" class="im-chip" data-im-send="Show me your soccer & travel videos">⚽ Videos</button>
-      <button type="button" class="im-chip" data-im-send="Show me your GitHub projects">💻 Code</button>
-      <button type="button" class="im-chip" data-im-send="woo!">woo!</button>
-    </div>
-
-    <form class="im-composer" id="imForm">
-      <textarea id="imInput" rows="2" placeholder="Message kevin..." aria-label="Type a private message to Kevin"></textarea>
-      <div class="im-send-row">
-        <div class="im-mini-emojis">
-          <button type="button" class="im-emoji-btn" data-insert-emoji="😊" title="Smiley">😊</button>
-          <button type="button" class="im-emoji-btn" data-insert-emoji="✈️" title="Travel">✈️</button>
-          <button type="button" class="im-emoji-btn" data-insert-emoji="⚽" title="Soccer">⚽</button>
-        </div>
-        <button type="submit" class="im-send-btn">SEND</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- Minimized Bottom-Right IM Dock Tab -->
-  <button type="button" class="im-dock-tab" id="imDockTab" hidden>
-    <span class="im-green-dot">●</span>
-    <strong>WebbSpaceIM</strong> — kevin
-  </button>
-
-  <script src="app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
