@@ -21,10 +21,6 @@
       bg: "#0a2e36",
       svg: '<svg viewBox="0 0 240 112" fill="none"><rect x="14" y="10" width="212" height="92" rx="6" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><line x1="120" y1="10" x2="120" y2="102" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="120" cy="56" r="20" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><circle cx="168" cy="40" r="6" fill="#2dd4bf"/><circle cx="186" cy="58" r="9" fill="#2dd4bf" fill-opacity="0.45" stroke="#2dd4bf"/><circle cx="152" cy="68" r="5" fill="#fb923c"/><path d="M52 72 Q115 24 186 58" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 4"/></svg>',
     },
-    "Snapdragon Matchday": {
-      bg: "#0f2a5c",
-      svg: '<svg viewBox="0 0 240 112" fill="none"><path d="M20 82 C70 82 88 30 144 30 L220 30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="76" r="6" fill="#ffffff"/><circle cx="120" cy="39" r="6" fill="#ffffff"/><circle cx="192" cy="30" r="9" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/><text x="160" y="64" fill="rgba(255,255,255,0.85)" font-family="Archivo,sans-serif" font-size="11" font-weight="600">Green Line → Stadium</text></svg>',
-    },
     "DFW Environmental Dashboard": {
       bg: "#123b2a",
       svg: '<svg viewBox="0 0 240 112" fill="none"><circle cx="88" cy="56" r="38" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="1.2"/><circle cx="152" cy="52" r="28" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.2"/><circle cx="88" cy="56" r="5" fill="#34d399"/><circle cx="152" cy="52" r="5" fill="#fbbf24"/><circle cx="120" cy="74" r="4" fill="#ffffff"/><path d="M24 94 Q74 68 124 78 T216 44" stroke="rgba(255,255,255,0.65)" stroke-width="2"/></svg>',

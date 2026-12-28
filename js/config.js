@@ -98,14 +98,6 @@ window.SITE_CONFIG = {
       accent: "#0d9488",
     },
     {
-      name: "Snapdragon Matchday",
-      desc: "San Diego FC matchday companion: MTS Trolley timing, kickoff weather & watch-party map.",
-      url: "https://kevinlwebb.github.io/snapdragon-matchday/",
-      repo: "https://github.com/kevinlwebb/snapdragon-matchday",
-      tag: "Soccer · Live",
-      accent: "#2563eb",
-    },
-    {
       name: "DFW Environmental Dashboard",
       desc: "Live North Texas AQI & weather telemetry, interactive map, and 12-month forecast.",
       url: "https://kevinlwebb.github.io/Dallas-Environmental-Dashboard/",
